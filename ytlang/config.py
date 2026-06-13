@@ -8,6 +8,13 @@ load_dotenv()
 XAI_API_KEY: str = os.environ.get("XAI_API_KEY", "")
 XAI_MODEL: str   = os.environ.get("XAI_MODEL", "")
 
+# DeepSeek
+DEEPSEEK_API_KEY: str = os.environ.get("DEEPSEEK_API_KEY", "")
+DEEPSEEK_MODEL: str   = os.environ.get("DEEPSEEK_MODEL", "deepseek-chat")
+
+# Which provider to use: "xai" or "deepseek"
+LLM_PROVIDER: str = os.environ.get("LLM_PROVIDER", "xai")
+
 # Output directory
 OUTPUT_DIR: Path = Path(os.environ["YTLANG_OUTDIR"]).expanduser()
 

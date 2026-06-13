@@ -48,12 +48,17 @@ def analyze(
         ValueError: if XAI_API_KEY is not set
         openai.APIError: on API failure
     """
-    if not config.XAI_API_KEY:
+    provider = config.LLM_PROVIDER.lower()
+    
+    if provider == "xai" and not config.XAI_API_KEY:
         raise ValueError(
             "XAI_API_KEY is not set. Export it: export XAI_API_KEY=xai-..."
         )
+    elif provider == "deepseek" and not config.DEEPSEEK_API_KEY:
+        raise ValueError(
+            "DEEPSEEK_API_KEY is not set. Export it: export DEEPSEEK_API_KEY=sk-..."
+        )
 
-    from xai_sdk.chat import system, user
     from ytlang.prompts import load_prompts
     from ytlang.languages import lang_name
 
@@ -74,16 +79,32 @@ def analyze(
         native_lang_name=lang_name(native_lang),
     )
 
-    chat = client.chat.create(
-        model=config.XAI_MODEL,
-        max_tokens=16384,
-        response_format="json_object",
-    )
-    chat.append(system(prompts["analyze_system"]))
-    chat.append(user(prompt))
-    response = chat.sample()
+    provider = config.LLM_PROVIDER.lower()
+    
+    if provider == "deepseek":
+        response = client.chat.completions.create(
+            model=config.DEEPSEEK_MODEL,
+            max_tokens=16384,
+            response_format={"type": "json_object"},
+            messages=[
+                {"role": "system", "content": prompts["analyze_system"]},
+                {"role": "user", "content": prompt},
+            ],
+        )
+        content = response.choices[0].message.content
+    else:  # xai
+        from xai_sdk.chat import system, user
+        chat = client.chat.create(
+            model=config.XAI_MODEL,
+            max_tokens=16384,
+            response_format="json_object",
+        )
+        chat.append(system(prompts["analyze_system"]))
+        chat.append(user(prompt))
+        response = chat.sample()
+        content = response.content
 
-    data = parse_llm_json(response.content)
+    data = parse_llm_json(content)
 
     video_brief: str = data.get("video_brief", "")
 

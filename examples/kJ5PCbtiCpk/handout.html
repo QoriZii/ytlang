@@ -137,6 +137,19 @@ h1 {
   font-family: Georgia, 'Times New Roman', serif;
 }
 
+.speak-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0 2px;
+  color: #999;
+  vertical-align: baseline;
+  line-height: 1;
+  transition: color 0.15s;
+}
+.speak-btn:hover { color: #333; }
+.speak-btn .material-symbols-outlined { font-size: 18px; vertical-align: -3px; }
+
 .pos {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   font-size: 0.75rem;
@@ -231,6 +244,7 @@ footer a { color: #767676; }
     margin-bottom: 12px;
   }
   .game-intro p { font-size: 0.75rem; line-height: 1.5; }
+  .speak-btn { display: none; }
   .vocab-section { break-inside: avoid-column; }
   .vocab-entry { break-inside: avoid; }
   footer a::after { content: " (" attr(href) ")"; font-size: 0.7rem; }
@@ -293,23 +307,23 @@ footer a { color: #767676; }
 
 <section class="vocab-section basic">
   <h2>Basic</h2>
-  <ul class="vocab-list"><li class="vocab-entry"><div class="entry-head"><span class="word">mince</span><span class="pos">verb</span><span class="zh" lang="zh">剁碎，切成细末</span></div><span class="pron">/mɪns/</span><p class="def">to cut food into very small pieces</p><p class="ex">"And that is super minced."</p></li>
-<li class="vocab-entry"><div class="entry-head"><span class="word">room temperature</span><span class="pos">phrase</span><span class="zh" lang="zh">室温</span></div><span class="pron">/ruːm ˈtemprətʃər/</span><p class="def">normal indoor temperature, not hot or cold</p><p class="ex">"Let it get up to room temperature."</p></li>
-<li class="vocab-entry"><div class="entry-head"><span class="word">stock</span><span class="pos">noun</span><span class="zh" lang="zh">高汤，底汤</span></div><span class="pron">/stɒk/</span><p class="def">a liquid made by simmering bones or vegetables for flavoring</p><p class="ex">"Make the most amazing soup, get a great chicken stock."</p></li></ul>
+  <ul class="vocab-list"><li class="vocab-entry"><div class="entry-head"><span class="word">mince</span><button class="speak-btn" data-word="mince" title="Listen"><span class="material-symbols-outlined">volume_up</span></button><span class="pos">verb</span><span class="zh" lang="zh">剁碎，切成细末</span></div><span class="pron">/mɪns/</span><p class="def">to cut food into very small pieces</p><p class="ex">"And that is super minced."</p></li>
+<li class="vocab-entry"><div class="entry-head"><span class="word">room temperature</span><button class="speak-btn" data-word="room temperature" title="Listen"><span class="material-symbols-outlined">volume_up</span></button><span class="pos">phrase</span><span class="zh" lang="zh">室温</span></div><span class="pron">/ruːm ˈtemprətʃər/</span><p class="def">normal indoor temperature, not hot or cold</p><p class="ex">"Let it get up to room temperature."</p></li>
+<li class="vocab-entry"><div class="entry-head"><span class="word">stock</span><button class="speak-btn" data-word="stock" title="Listen"><span class="material-symbols-outlined">volume_up</span></button><span class="pos">noun</span><span class="zh" lang="zh">高汤，底汤</span></div><span class="pron">/stɒk/</span><p class="def">a liquid made by simmering bones or vegetables for flavoring</p><p class="ex">"Make the most amazing soup, get a great chicken stock."</p></li></ul>
 </section>
 
 <section class="vocab-section intermediate">
   <h2>Intermediate</h2>
-  <ul class="vocab-list"><li class="vocab-entry"><div class="entry-head"><span class="word">grate</span><span class="pos">verb</span><span class="zh" lang="zh">擦丝，磨碎</span></div><span class="pron">/ɡreɪt/</span><p class="def">to shred food into small pieces using a grater</p><p class="ex">"How do you grate mozzarella without crushing it?"</p></li>
-<li class="vocab-entry"><div class="entry-head"><span class="word">broil</span><span class="pos">verb</span><span class="zh" lang="zh">烤，焙</span></div><span class="pron">/brɔɪl/</span><p class="def">to cook by exposing food to direct high heat</p><p class="ex">"Take them out glaze them and then broil them for about 25 minutes."</p></li>
-<li class="vocab-entry"><div class="entry-head"><span class="word">crank</span><span class="pos">verb</span><span class="zh" lang="zh">摇动，转动</span></div><span class="pron">/kræŋk/</span><p class="def">to turn a handle or lever repeatedly</p><p class="ex">"Make fresh pasta and get used to cranking in that machine."</p></li>
-<li class="vocab-entry"><div class="entry-head"><span class="word">poach</span><span class="pos">verb</span><span class="zh" lang="zh">水煮，炖</span></div><span class="pron">/pəʊtʃ/</span><p class="def">to cook food gently in liquid just below boiling point</p><p class="ex">"As they poach in the cloth, it protects the food."</p></li></ul>
+  <ul class="vocab-list"><li class="vocab-entry"><div class="entry-head"><span class="word">grate</span><button class="speak-btn" data-word="grate" title="Listen"><span class="material-symbols-outlined">volume_up</span></button><span class="pos">verb</span><span class="zh" lang="zh">擦丝，磨碎</span></div><span class="pron">/ɡreɪt/</span><p class="def">to shred food into small pieces using a grater</p><p class="ex">"How do you grate mozzarella without crushing it?"</p></li>
+<li class="vocab-entry"><div class="entry-head"><span class="word">broil</span><button class="speak-btn" data-word="broil" title="Listen"><span class="material-symbols-outlined">volume_up</span></button><span class="pos">verb</span><span class="zh" lang="zh">烤，焙</span></div><span class="pron">/brɔɪl/</span><p class="def">to cook by exposing food to direct high heat</p><p class="ex">"Take them out glaze them and then broil them for about 25 minutes."</p></li>
+<li class="vocab-entry"><div class="entry-head"><span class="word">crank</span><button class="speak-btn" data-word="crank" title="Listen"><span class="material-symbols-outlined">volume_up</span></button><span class="pos">verb</span><span class="zh" lang="zh">摇动，转动</span></div><span class="pron">/kræŋk/</span><p class="def">to turn a handle or lever repeatedly</p><p class="ex">"Make fresh pasta and get used to cranking in that machine."</p></li>
+<li class="vocab-entry"><div class="entry-head"><span class="word">poach</span><button class="speak-btn" data-word="poach" title="Listen"><span class="material-symbols-outlined">volume_up</span></button><span class="pos">verb</span><span class="zh" lang="zh">水煮，炖</span></div><span class="pron">/pəʊtʃ/</span><p class="def">to cook food gently in liquid just below boiling point</p><p class="ex">"As they poach in the cloth, it protects the food."</p></li></ul>
 </section>
 
 <section class="vocab-section advanced">
   <h2>Advanced</h2>
-  <ul class="vocab-list"><li class="vocab-entry"><div class="entry-head"><span class="word">yield</span><span class="pos">noun</span><span class="zh" lang="zh">产量，出品率</span></div><span class="pron">/jiːld/</span><p class="def">the amount of usable food obtained from preparation</p><p class="ex">"Importantly you get a much better yield."</p></li>
-<li class="vocab-entry"><div class="entry-head"><span class="word">bouquet garni</span><span class="pos">phrase</span><span class="zh" lang="zh">香草束</span></div><span class="pron">/buːˈkeɪ ɡɑːrˈniː/</span><p class="def">a bundle of herbs used to flavor soups and stocks</p><p class="ex">"And what that does, it puts together an amazing bouquet garni."</p></li></ul>
+  <ul class="vocab-list"><li class="vocab-entry"><div class="entry-head"><span class="word">yield</span><button class="speak-btn" data-word="yield" title="Listen"><span class="material-symbols-outlined">volume_up</span></button><span class="pos">noun</span><span class="zh" lang="zh">产量，出品率</span></div><span class="pron">/jiːld/</span><p class="def">the amount of usable food obtained from preparation</p><p class="ex">"Importantly you get a much better yield."</p></li>
+<li class="vocab-entry"><div class="entry-head"><span class="word">bouquet garni</span><button class="speak-btn" data-word="bouquet garni" title="Listen"><span class="material-symbols-outlined">volume_up</span></button><span class="pos">phrase</span><span class="zh" lang="zh">香草束</span></div><span class="pron">/buːˈkeɪ ɡɑːrˈniː/</span><p class="def">a bundle of herbs used to flavor soups and stocks</p><p class="ex">"And what that does, it puts together an amazing bouquet garni."</p></li></ul>
 </section>
 
 <footer>
@@ -321,6 +335,17 @@ footer a { color: #767676; }
 if (window.location.protocol !== 'file:') {
   document.getElementById('back-btn').style.display = 'flex';
 }
+
+document.querySelectorAll('.speak-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const word = btn.dataset.word;
+    const utter = new SpeechSynthesisUtterance(word);
+    utter.lang = 'en';
+    utter.rate = 0.9;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utter);
+  });
+});
 </script>
 </body>
 </html>

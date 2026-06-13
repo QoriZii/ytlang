@@ -88,7 +88,10 @@ class LessonData:
             video_brief=raw.get("video_brief", raw.get("game_intro", "")),
             source_lang=raw.get("source_lang", "en"),
             native_lang=raw.get("native_lang", "zh"),
-            key_points=raw.get("key_points", []),
+            key_points=[
+                kp if isinstance(kp, dict) else {"en": kp, "zh": ""}
+                for kp in raw.get("key_points", [])
+            ],
             quiz_questions=raw.get("quiz_questions", []),
             situation_cards=raw.get("situation_cards", []),
             vocab=[VocabEntry.from_dict(v) for v in raw.get("vocab", [])],

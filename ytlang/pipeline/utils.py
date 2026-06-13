@@ -6,12 +6,41 @@ import json
 
 
 def make_client():
-    """Create an xAI SDK client (reads XAI_API_KEY from env)."""
-    try:
-        from xai_sdk import Client
-    except ImportError:
-        raise ImportError("pip install xai-sdk")
-    return Client()
+    """Create an LLM client based on LLM_PROVIDER environment variable.
+    
+    Supports:
+    - "xai": Uses xAI SDK for Grok API
+    - "deepseek": Uses OpenAI-compatible client for DeepSeek API
+    
+    Returns:
+        Client instance for the selected provider
+        
+    Raises:
+        ValueError: if API key is not set for the selected provider
+        ImportError: if required SDK is not installed
+    """
+    from ytlang import config
+    
+    provider = config.LLM_PROVIDER.lower()
+    
+    if provider == "deepseek":
+        from openai import OpenAI
+        if not config.DEEPSEEK_API_KEY:
+            raise ValueError("DEEPSEEK_API_KEY is not set. Export it: export DEEPSEEK_API_KEY=sk-...")
+        return OpenAI(
+            api_key=config.DEEPSEEK_API_KEY,
+            base_url="https://api.deepseek.com"
+        )
+    elif provider == "xai":
+        try:
+            from xai_sdk import Client
+        except ImportError:
+            raise ImportError("pip install xai-sdk")
+        if not config.XAI_API_KEY:
+            raise ValueError("XAI_API_KEY is not set. Export it: export XAI_API_KEY=xai-...")
+        return Client()
+    else:
+        raise ValueError(f"Unknown LLM_PROVIDER: {provider}. Must be 'xai' or 'deepseek'")
 
 
 def parse_llm_json(raw: str) -> dict | list:
