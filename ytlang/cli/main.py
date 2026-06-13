@@ -97,7 +97,8 @@ def _run_prep(url: str, outdir_base: Optional[Path] = None, source_lang: str = D
         for e, zh in zip(transcript, zh_texts)
     ]
 
-    typer.echo(f"  Analyzing with {config.XAI_MODEL}…")
+    model_name = config.DEEPSEEK_MODEL if config.LLM_PROVIDER.lower() == "deepseek" else config.XAI_MODEL
+    typer.echo(f"  Analyzing with {model_name}…")
     try:
         video_brief, key_points, quiz_questions, situation_cards, vocab, transcript = analyze(
             title=meta.title,
@@ -241,7 +242,8 @@ def _run_reprocess(
         ]
 
     if do_analyze:
-        typer.echo(f"  Analyzing with {config.XAI_MODEL}…")
+        model_name = config.DEEPSEEK_MODEL if config.LLM_PROVIDER.lower() == "deepseek" else config.XAI_MODEL
+        typer.echo(f"  Analyzing with {model_name}…")
         video_brief, key_points, quiz_questions, situation_cards, vocab, annotated = analyze(
             title=lesson.title,
             channel=lesson.channel,
