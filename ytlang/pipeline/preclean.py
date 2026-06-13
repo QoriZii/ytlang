@@ -29,14 +29,27 @@ def _is_collapsed(entry: TranscriptEntry) -> bool:
 
 
 def _preclean_batch(client, fragments: List[dict], preclean_prompt: str) -> List[TranscriptEntry]:
-    from xai_sdk.chat import system, user
-
-    chat = client.chat.create(model=config.XAI_MODEL, max_tokens=32768)
-    chat.append(system(preclean_prompt))
-    chat.append(user(json.dumps(fragments, ensure_ascii=False)))
-
-    response = chat.sample()
-    data = parse_llm_json(response.content)
+    provider = config.LLM_PROVIDER.lower()
+    
+    if provider == "deepseek":
+        response = client.chat.completions.create(
+            model=config.DEEPSEEK_MODEL,
+            max_tokens=32768,
+            messages=[
+                {"role": "system", "content": preclean_prompt},
+                {"role": "user", "content": json.dumps(fragments, ensure_ascii=False)},
+            ],
+        )
+        content = response.choices[0].message.content
+    else:  # xai
+        from xai_sdk.chat import system, user
+        chat = client.chat.create(model=config.XAI_MODEL, max_tokens=32768)
+        chat.append(system(preclean_prompt))
+        chat.append(user(json.dumps(fragments, ensure_ascii=False)))
+        response = chat.sample()
+        content = response.content
+    
+    data = parse_llm_json(content)
     return [
         TranscriptEntry(seconds=int(e["seconds"]), en=e["en"], zh="", note="")
         for e in data
@@ -72,8 +85,12 @@ def preclean(entries: List[RawTranscriptEntry], source_lang: str = DEFAULT_SOURC
     if not entries:
         return []
 
-    if not config.XAI_API_KEY:
+    provider = config.LLM_PROVIDER.lower()
+    
+    if provider == "xai" and not config.XAI_API_KEY:
         raise ValueError("XAI_API_KEY is not set. Export it: export XAI_API_KEY=xai-...")
+    elif provider == "deepseek" and not config.DEEPSEEK_API_KEY:
+        raise ValueError("DEEPSEEK_API_KEY is not set. Export it: export DEEPSEEK_API_KEY=sk-...")
 
     from ytlang.prompts import load_prompts
     prompts = load_prompts(source_lang, native_lang)

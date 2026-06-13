@@ -15,14 +15,26 @@ from ytlang.languages import DEFAULT_SOURCE_LANG, DEFAULT_NATIVE_LANG
 BATCH_SIZE = 20
 
 def _translate_batch(client, texts: List[str], translate_prompt: str) -> List[str]:
-    from xai_sdk.chat import system, user
-
-    chat = client.chat.create(model=config.XAI_MODEL)
-    chat.append(system(translate_prompt))
-    chat.append(user(json.dumps({"texts": texts}, ensure_ascii=False)))
-
-    response = chat.sample()
-    data = parse_llm_json(response.content)
+    provider = config.LLM_PROVIDER.lower()
+    
+    if provider == "deepseek":
+        response = client.chat.completions.create(
+            model=config.DEEPSEEK_MODEL,
+            messages=[
+                {"role": "system", "content": translate_prompt},
+                {"role": "user", "content": json.dumps({"texts": texts}, ensure_ascii=False)},
+            ],
+        )
+        content = response.choices[0].message.content
+    else:  # xai
+        from xai_sdk.chat import system, user
+        chat = client.chat.create(model=config.XAI_MODEL)
+        chat.append(system(translate_prompt))
+        chat.append(user(json.dumps({"texts": texts}, ensure_ascii=False)))
+        response = chat.sample()
+        content = response.content
+    
+    data = parse_llm_json(content)
     result = data.get("translations", [])
 
     # Length guard: pad with original English if model returned fewer items
@@ -40,8 +52,12 @@ def translate(texts: List[str], source_lang: str = DEFAULT_SOURCE_LANG, native_l
     if not texts:
         return []
 
-    if not config.XAI_API_KEY:
+    provider = config.LLM_PROVIDER.lower()
+    
+    if provider == "xai" and not config.XAI_API_KEY:
         raise ValueError("XAI_API_KEY is not set. Export it: export XAI_API_KEY=xai-...")
+    elif provider == "deepseek" and not config.DEEPSEEK_API_KEY:
+        raise ValueError("DEEPSEEK_API_KEY is not set. Export it: export DEEPSEEK_API_KEY=sk-...")
 
     from concurrent.futures import ThreadPoolExecutor, as_completed
     from ytlang.prompts import load_prompts
